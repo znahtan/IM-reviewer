@@ -2,7 +2,9 @@
 
 An anime-themed practice reviewer for the **IM/DB Final Comprehensive Exam**: 95 questions worth 119 points, in one HTML file that works offline.
 
-**To use it:** download [`index.html`](index.html) and open it in any browser. Nothing to install.
+**▶ Open it online:** https://znahtan.github.io/IM-reviewer/
+
+Or download [`index.html`](index.html) and open it in any browser. Nothing to install.
 
 ## Features
 
@@ -52,6 +54,14 @@ python build.py
 pip install edge-tts
 python tools/make_voice.py
 python build.py
+```
+
+## Updating the live site
+
+The site is published from the `gh-pages` branch. After pushing changes to `main`, update the site with:
+
+```
+git push origin main:gh-pages
 ```
 
 ## Answer key note
