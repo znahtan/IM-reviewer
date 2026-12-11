@@ -1,10 +1,10 @@
 # IM-reviewer
 
-An anime-themed practice reviewer for the **IM/DB Final Comprehensive Exam**: 95 questions worth 119 points, in one HTML file that works offline.
+An anime-themed practice reviewer for the **IM/DB Final Comprehensive Exam**: 95 questions worth 119 points.
 
 **▶ Open it online:** https://znahtan.github.io/IM-reviewer/
 
-Or download [`index.html`](index.html) and open it in any browser. Nothing to install.
+To use it offline, download the repo (Code → Download ZIP), unzip it, and open `index.html`. Keep the folders together, because the page loads its CSS, JS, image and audio from them.
 
 ## Features
 
@@ -19,42 +19,53 @@ Or download [`index.html`](index.html) and open it in any browser. Nothing to in
 ## Project layout
 
 ```
-index.html               Ready-to-use reviewer (built file, everything embedded)
-build.py                 Rebuilds index.html from the sources below
-src/
-  template.html          Base theme and quiz engine
-  build_page.py          Question bank and answer key, plus page text
-  voice_lines.json       Voice lines (Japanese + English subtitle)
-  patches/
-    grid.py              Grid questions, per-row scoring, shuffle on retry
-    voice.py             Voice lines and sound effects
-    bgm.py               Background audio with mute and volume
-assets/audio/
-  voice/*.mp3            Voice clips (Microsoft Nanami neural voice)
-  bgm.mp3                Background audio (64 kbps)
+index.html                 Page structure (home, quiz, results)
+css/
+  style.css                All styling (theme, layout, grid table, voice subtitle, audio controls)
+js/
+  questions.js             Question bank and answer key - edit questions here
+  voice-lines.js           Voice lines (Japanese + English subtitle)
+  app.js                   Quiz engine, scoring, grid questions, voice/SFX, background audio
+assets/
+  img/mascot.jpg           Mascot picture
+  audio/voice/*.mp3        Voice clips (Microsoft Nanami neural voice)
+  audio/bgm.mp3            Background audio (streams in, 64 kbps)
 tools/
-  make_voice.py          Regenerates the voice clips from voice_lines.json
+  make_voice.py            Regenerates the voice clips from js/voice-lines.js
 ```
 
 ## Editing
 
-**Questions:** edit `src/build_page.py`, then run:
+**Questions:** edit `js/questions.js`. Each line is one question.
 
-```
-python build.py
-```
+- **Choice question:** `{"id": 1, "module": 1, "q": "Question?", "a": ["choice A", "choice B"], "correct": [0]}`
+  - `correct` holds the index (or indexes) of the right choices, counting from 0.
+  - More than one index makes it a "select N" question.
+- **Grid question:** `{"id": 9, "module": 2, "type": "grid", "q": "...", "cols": ["True", "False"], "rows": [["statement", 0]]}`
+  - Each row is `[statement, index of the correct column]`.
+  - Each row is worth 1 point.
+- **`module`:**
 
-- `tf(...)` adds a true/false question.
-- `add(...)` adds a multiple-choice question. A list of answers makes it "select all that apply".
-- `grid(...)` adds a matching or true/false grid.
+  | Number | Topic |
+  |---|---|
+  | 1 | Intro to DB |
+  | 2 | ERD |
+  | 3 | EERD |
+  | 4 | ERD/EERD to RDM |
+  | 5 | Normalization |
+  | 6 | SQL |
+  | 7 | About the Subject |
 
-**Voice lines:** edit `src/voice_lines.json`, then run:
+- Keep every `id` unique.
+
+**Voice lines:** edit `js/voice-lines.js`, then regenerate the clips:
 
 ```
 pip install edge-tts
 python tools/make_voice.py
-python build.py
 ```
+
+**Style:** edit `css/style.css`. The colors are at the top in `:root`.
 
 ## Updating the live site
 

@@ -1,16 +1,17 @@
-"""Regenerate the voice clips in assets/audio/voice from src/voice_lines.json.
+"""Regenerate the voice clips in assets/audio/voice from js/voice-lines.js.
 
 Needs:  pip install edge-tts   (uses Microsoft's free neural voices; needs internet)
 Usage:  python tools/make_voice.py
 """
-import asyncio, json, os
+import asyncio, json, os, re
 import edge_tts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOICE, RATE, PITCH = "ja-JP-NanamiNeural", "+8%", "+18Hz"
 
 async def main():
-    lines = json.load(open(os.path.join(ROOT, "src", "voice_lines.json"), encoding="utf-8"))
+    text = open(os.path.join(ROOT, "js", "voice-lines.js"), encoding="utf-8").read()
+    lines = json.loads(re.search(r"const LINES = (\{.*\});", text, re.S).group(1))
     out = os.path.join(ROOT, "assets", "audio", "voice")
     os.makedirs(out, exist_ok=True)
     for kind, items in lines.items():
